@@ -1,0 +1,24 @@
+﻿@model session1.Models.Category
+
+<div class="container mt-4">
+    <h2 class="mb-4">Edit Category</h2>
+
+    <form method="post" action="/Categories/Update" class="card p-4 shadow-sm rounded">
+        <input type="hidden" name="id" value="@Model.id" />
+
+        <div class="mb-3">
+            <label for="NameEdit" class="form-label">Category Name</label>
+            <input type="text" name="name" value="@Model.name" class="form-control" id="NameEdit" placeholder="Enter category name" />
+            <span class="text-danger" asp-validation-for="name"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="DescEdit" class="form-label">Description</label>
+            <textarea name="description" class="form-control" id="DescEdit" rows="3" placeholder="Enter description">@Model.description</textarea>
+            <span class="text-danger" asp-validation-for="description"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Save Changes</button>
+        <a href="/Categories/Index" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+</div>
